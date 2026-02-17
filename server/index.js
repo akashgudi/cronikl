@@ -3,8 +3,8 @@ import mongoose from "mongoose";
 import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
-import kittySchema from "./models/kitten.js";
-const Kitten = mongoose.model("Kitten", kittySchema);
+import playerRoutes from "./api/playerRoutes.js";
+import User from "./models/player.js";
 
 const mongoAtlasUri =
   "mongodb+srv://akashgudi_db_user:YBGLkRE2X4j0sZkN@midas-cluster-1.h3nb5gz.mongodb.net/?appName=midas-cluster-1";
@@ -51,6 +51,7 @@ app.get("/all-cat", async (req, res) => {
   console.log(kittens);
   res.status(200).json({ status: "OK", uptime: process.uptime() });
 });
+app.use("/player", playerRoutes);
 
 // Start Server
 app.listen(PORT, () => {
